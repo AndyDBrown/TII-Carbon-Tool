@@ -379,16 +379,16 @@ useremis_server <- function(id, option_number, thetitle, theoutput, appR_returne
                  })
                  
                  
-                 # rHandsontable for Carbon saving options (non-implementation)
-                 output$csavoNoImplTbl <- renderRHandsontable({
-                   rhandsontable(csavoNoImplvalues$data, rowHeaders = NULL, height = rhandsontable_defaultheight, stretchH = "all")
-                 })
-                 
-                 # rHandsontable for Carbon saving options (Implementation)
-                 output$csavoImplTbl <- renderRHandsontable({
-                   rhandsontable(csavoImplvalues$data, rowHeaders = NULL, height = rhandsontable_defaultheight, stretchH = "all")
-                 })
-                 
+                 # # rHandsontable for Carbon saving options (non-implementation)
+                 # output$csavoNoImplTbl <- renderRHandsontable({
+                 #   rhandsontable(csavoNoImplvalues$data, rowHeaders = NULL, height = rhandsontable_defaultheight, stretchH = "all")
+                 # })
+                 # 
+                 # # rHandsontable for Carbon saving options (Implementation)
+                 # output$csavoImplTbl <- renderRHandsontable({
+                 #   rhandsontable(csavoImplvalues$data, rowHeaders = NULL, height = rhandsontable_defaultheight, stretchH = "all")
+                 # })
+                 # 
                  # Carbon saving options (non-implementation) ----
                  output$csavoNoImplTbl <- DT::renderDT({
                    DT = csavoNoImplvalues$data
