@@ -682,7 +682,6 @@ embcarbon_server <- function(id, option_number, thetitle, theoutput, appR_return
                          dropdown_options_temp <- efs_react$data$Material_Road
                        }
                        
-                       #if (id == "embcarbonro1"){browser()}
                        ## Update emissions in table here - this is in case we get updated EF library#
                        projectLifetime <- as.numeric(appR_returned$data$inputs_data_frame$Value[8])
                        
@@ -697,7 +696,16 @@ embcarbon_server <- function(id, option_number, thetitle, theoutput, appR_return
                          dplyr::mutate(`Sub Category` = if_else(!is.na(`Sub Category-NEW`), `Sub Category-NEW`, `Sub Category`)) %>%
                          dplyr::mutate(Material = if_else(!is.na(`Material-NEW`), `Material-NEW`, Material))
                        
-                       tmpData <- cat_subcat_changes1 %>% dplyr::select(-`Category-NEW`, -`Sub Category-NEW`, -`Material-NEW`)
+                       # identify if any of the already patched entries need patching over to the new IC+ database EFs by joining to table
+                       cat_subcat_changes2 <- cat_subcat_changes1 %>% dplyr::select(-`Category-NEW`, -`Sub Category-NEW`, -`Material-NEW`) %>%
+                         dplyr::left_join(., efs_patch$Material_ICplus, by = c("Category", "Sub Category", "Material"))
+                       
+                       cat_subcat_changes2 <- cat_subcat_changes2 %>%
+                         # replace the old material values with the new only for those entries that matched
+                         dplyr::mutate(Material = if_else(!is.na(`Material-NEW`), `Material-NEW`, Material))
+                      
+                       
+                       tmpData <- cat_subcat_changes2 %>% dplyr::select(-`Material-NEW`)
                        #cat_subcat_changes <- dplyr::inner_join(tmpData, efs_patch$Cat_SubCat, by = c("Category", "Sub Category", "Material"))
                        #tmpData_remainder <- dplyr::anti_join(tmpData, efs_patch$Cat_SubCat, by = c("Category", "Sub Category", "Material"))
                        # replace the old cat/sub cat with the new
