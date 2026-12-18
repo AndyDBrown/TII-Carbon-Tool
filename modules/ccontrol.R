@@ -66,10 +66,10 @@ ReleaseDate13 <- "July 2026"
 Issue13 <- "Major update of EF library and additional Excel QA spreadsheet export functionality."
 Change13 <- "Update of EF library to include Ireland-specific pavement/concrete EFs, GGBS and energy-related factors, additional Excel QA spreadsheet export functionality."
 
-ToolVersion14 <- "Version 1.0.1"
+ToolVersion14 <- "Version 1.1.0"
 ReleaseDate14 <- "December 2026"
-Issue14 <- "Minor update to enable Excel export of EF references."
-Change14 <- "Additional functionality added to export EF references in Excel workbook, addition of IC+ licencing text and other minor updates to UI."
+Issue14 <- "Update of EF library update to IC+ emission factors, additional minor updates."
+Change14 <- "Update of EF library to incorporate new IC+ emission factors from Circular Ecology and meet new tool usage licencing requirements. Update to functionality of Excel QA spreadsheet to include the export of emission factor references."
 
 
 changes <- tibble("Tool Version" = c(ToolVersion14, ToolVersion13, ToolVersion12, ToolVersion11, ToolVersion10, ToolVersion9, ToolVersion8, ToolVersion7, ToolVersion6, ToolVersion5, ToolVersion4, ToolVersion3, ToolVersion2, ToolVersion1),
